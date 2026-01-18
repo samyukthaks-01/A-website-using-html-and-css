@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scoopy Doops - Ice Cream Shop</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #FCE4EC;
+            color: #333;
+        }
+
+        header {
+            background-color: #ffffff;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            color: #D81B60;
+            margin: 0;
+            font-size: 2.5em;
+            letter-spacing: 2px;
+        }
+
+        nav {
+            margin: 15px 0;
+        }
+
+        nav a {
+            margin: 0 15px;
+            text-decoration: none;
+            color: #D81B60;
+            font-weight: bold;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #AD1457;
+        }
+
+        .tagline {
+            margin-top: 10px;
+            color: #333;
+        }
+
+        main {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        .welcome {
+            text-align: center;
+            background-color: #F8BBD0;
+            padding: 40px 20px;
+            margin-bottom: 30px;
+        }
+
+        .welcome h2 {
+            color: #D81B60;
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+
+        section {
+            background-color: #ffffff;
+            padding: 30px;
+            margin-bottom: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        section h2 {
+            color: #D81B60;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 1.8em;
+        }
+
+        .flavors {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 20px;
+        }
+
+        .flavor {
+            text-align: center;
+            padding: 20px;
+            background-color: #ffffff;
+            border-radius: 10px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .flavor img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+
+        .flavor h3 {
+            color: #D81B60;
+            margin: 15px 0 10px;
+            font-size: 1.3em;
+        }
+
+        .flavor p {
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .price-list {
+            margin: 20px 0;
+        }
+
+        .price-list h3 {
+            color: #D81B60;
+            margin-bottom: 15px;
+        }
+
+        .price-list ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .price-list li {
+            padding: 8px 0;
+            border-bottom: 1px solid #FCE4EC;
+        }
+
+        .price-list strong {
+            color: #D81B60;
+        }
+
+        .form-container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            color: #D81B60;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1em;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        button {
+            background-color: #D81B60;
+            color: white;
+            padding: 15px 40px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1.1em;
+            width: 100%;
+            transition: background-color 0.3s;
+        }
+
+        button:hover {
+            background-color: #AD1457;
+        }
+
+        .about-content {
+            line-height: 1.8;
+        }
+
+        .about-content h3 {
+            color: #D81B60;
+            margin: 20px 0 10px;
+        }
+
+        .values-box {
+            background-color: #F8BBD0;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+
+        .values-box h3 {
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        .values-box ul {
+            list-style: none;
+        }
+
+        .values-box li {
+            padding: 8px 0;
+        }
+
+        .team-box {
+            background-color: #EC407A;
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+
+        .team-box h3 {
+            color: white;
+            margin-bottom: 15px;
+        }
+
+        footer {
+            background-color: #ffffff;
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+            box-shadow: 0 -2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        footer p {
+            color: #666;
+            margin: 5px 0;
+        }
+
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        .commitment-list {
+            margin: 15px 0;
+        }
+
+        .commitment-list li {
+            margin: 10px 0;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>SCOOPY DOOPS</h1>
+        <nav>
+            <a href="#" onclick="showPage('home')">Home</a>
+            <a href="#" onclick="showPage('about')">About Us</a>
+            <a href="#" onclick="showPage('contact')">Contact Us</a>
+            <a href="#" onclick="showPage('flavors')">Flavors</a>
+            <a href="#" onclick="showPage('register')">Register</a>
+        </nav>
+        <p class="tagline">Enjoy a scoop of happiness.</p>
+    </header>
+
+    <main>
+        <!-- HOME PAGE -->
+        <div id="home" class="page active">
+            <div class="welcome">
+                <h2>Welcome to our Ice Cream Shop!</h2>
+                <h2>Our Flavors</h2>
+            </div>
+
+            <div class="flavors">
+                <div class="flavor">
+                    <img src="https://images.unsplash.com/photo-1488477181946-6428a0291777?w=400" alt="Vanilla Ice Cream">
+                    <h3>Vanilla</h3>
+                    <p>Classic vanilla ice cream made with real vanilla beans.</p>
+                </div>
+
+                <div class="flavor">
+                    <img src="https://images.unsplash.com/photo-1580915411954-282cb1b0d780?w=400" alt="Chocolate Ice Cream">
+                    <h3>Chocolate</h3>
+                    <p>Rich and creamy chocolate ice cream for chocolate lovers.</p>
+                </div>
+
+                <div class="flavor">
+                    <img src="https://www.alattefood.com/wp-content/uploads/2015/05/Homemade-Strawberry-Ice-Cream-Recipe-37.jpg" alt="Strawberry Ice Cream">
+                    <h3>Strawberry</h3>
+                    <p>Fresh and fruity strawberry ice cream with real strawberry chunks.</p>
+                </div>
+
+                <div class="flavor">
+                    <img src="https://minimalistbaker.com/wp-content/uploads/2022/01/CREAMY-Mint-Chocolate-Chip-Ice-Cream-NO-ice-cream-maker-8-ingredients-dairy-free-minimalistbaker-recipe-plantbased-mint-chocolate-8.jpg" alt="Mint Chocolate Chip">
+                    <h3>Mint Chocolate Chip</h3>
+                    <p>Refreshing mint ice cream with chocolate chips.</p>
+                </div>
+
+                <div class="flavor">
+                    <img src="https://sugarspunrun.com/wp-content/uploads/2023/08/Cookies-and-cream-ice-cream-1-of-1.jpg" alt="Cookies and Cream">
+                    <h3>Cookies & Cream</h3>
+                    <p>Classic cookies and cream ice cream with real cookie pieces.</p>
+                </div>
+
+                <div class="flavor">
+                    <img src="https://images.unsplash.com/photo-1567206563064-6f60f40a2b57?w=400" alt="Seasonal Special">
+                    <h3>Seasonal Special</h3>
+                    <p>Try our unique seasonal flavors, available for a limited time.</p>
+                </div>
+            </div>
+
+            <section>
+                <h2>PRICE</h2>
+                <p>At Sweet Treats, we believe in serving happiness one scoop at a time. Since our doors opened in 2021, we've been delighting our customers with a variety of flavors made from the freshest ingredients.</p>
+                
+                <div class="price-list">
+                    <h3>In stock...</h3>
+                    <ul>
+                        <li><strong>Vanilla:</strong> Rs 99</li>
+                        <li><strong>Chocolate:</strong> Rs 109</li>
+                        <li><strong>Strawberry:</strong> Rs 119</li>
+                        <li><strong>Mint Chocolate Chip:</strong> Rs 149</li>
+                        <li><strong>Cookies and Cream:</strong> Rs 199</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section>
+                <h2>Special Offers</h2>
+                <p>Join our Sweet Club for exclusive deals and offers!</p>
+            </section>
+        </div>
+
+        <!-- FLAVORS PAGE -->
+        <div id="flavors" class="page">
+            <section>
+                <h2>Vanilla Products</h2>
+                <div class="flavors">
+                    <div class="flavor">
+                        <img src="https://tse2.mm.bing.net/th/id/OIP.Oh4AFyI49oPpBhv4g5IYvQHaHa?pid=Api&P=0&h=180" alt="Vanilla Ice Cream">
+                        <h3>Vanilla Ice Cream</h3>
+                        <p>Classic vanilla ice cream made with real vanilla beans.</p>
+                    </div>
+                    <div class="flavor">
+                        <img src="https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?w=400" alt="Vanilla Sundae">
+                        <h3>Vanilla Sundae</h3>
+                        <p>A delightful sundae topped with whipped cream and a cherry.</p>
+                    </div>
+                    <div class="flavor">
+                        <img src="https://tse2.mm.bing.net/th/id/OIP.tIr7EkHBlx4A1cjfDHaoywHaHa?pid=Api&P=0&h=180" alt="Vanilla Milkshake">
+                        <h3>Vanilla Milkshake</h3>
+                        <p>Thick and creamy milkshake made with vanilla ice cream.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section>
+                <h2>Strawberry Products</h2>
+                <div class="flavors">
+                    <div class="flavor">
+                        <img src="https://tse3.mm.bing.net/th/id/OIP.HZHI3Rr7WXEhef6FCg0zoAHaHa?pid=Api&P=0&h=180" alt="Strawberry Ice Cream">
+                        <h3>Strawberry Ice Cream</h3>
+                        <p>Fresh strawberry ice cream made with ripe strawberries.</p>
+                    </div>
+                    <div class="flavor">
+                        <img src="https://tse2.mm.bing.net/th/id/OIP.LiimiR7POD00VSX50YXN-gHaHa?pid=Api&P=0&h=180" alt="Strawberry Sundae">
+                        <h3>Strawberry Sundae</h3>
+                        <p>A refreshing sundae topped with fresh strawberries and whipped cream.</p>
+                    </div>
+                    <div class="flavor">
+                        <img src="https://images.unsplash.com/photo-1579954115545-a95591f28bfc?w=400" alt="Strawberry Milkshake">
+                        <h3>Strawberry Milkshake</h3>
+                        <p>Delicious milkshake made with fresh strawberries and vanilla ice cream.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section>
+                <h2>Chocolate Products</h2>
+                <div class="flavors">
+                    <div class="flavor">
+                        <img src="https://images.unsplash.com/photo-1580915411954-282cb1b0d780?w=400" alt="Chocolate Ice Cream">
+                        <h3>Chocolate Ice Cream</h3>
+                        <p>Rich and creamy chocolate ice cream made with real cocoa.</p>
+                    </div>
+                    <div class="flavor">
+                        <img src="https://tse4.mm.bing.net/th/id/OIP.fOi7y31brqyRhvPYkYuBFAHaHa?pid=Api&P=0&h=180" alt="Chocolate Sundae">
+                        <h3>Chocolate Sundae</h3>
+                        <p>Decadent sundae topped with chocolate syrup and nuts.</p>
+                    </div>
+                    <div class="flavor">
+                        <img src="https://images.unsplash.com/photo-1572490122747-3968b75cc699?w=400" alt="Chocolate Milkshake">
+                        <h3>Chocolate Milkshake</h3>
+                        <p>Rich chocolate milkshake made with premium chocolate ice cream.</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ABOUT PAGE -->
+        <div id="about" class="page">
+            <section>
+                <h2>About Us</h2>
+                <div class="about-content">
+                    <p>At Sweet Treats, we serve happiness one scoop at a time. we've delighted Chennai with our fresh, quality ice creams. Our mission is simple: to create joy with every flavor.</p>
+                    
+                    <h3>Our Commitment:</h3>
+                    <ul class="commitment-list">
+                        <li><strong>Quality Ingredients:</strong> Made in small batches for authentic taste.</li>
+                        <li><strong>Community Focus:</strong> A welcoming space for everyone.</li>
+                        <li><strong>Sustainability:</strong> Eco-friendly practices.</li>
+                    </ul>
+
+                    <div class="values-box">
+                        <h3>Our Values</h3>
+                        <p>We are dedicated to excellence in everything we do, from the flavors we create to the experiences we offer. Our values guide us every day:</p>
+                        <ul>
+                            <li><strong>Passion:</strong> We are passionate about our craft and committed to delighting our customers.</li>
+                            <li><strong>Innovation:</strong> We constantly seek new and exciting flavors to keep our menu fresh and exciting.</li>
+                            <li><strong>Integrity:</strong> We believe in honesty and transparency in all our dealings.</li>
+                        </ul>
+                    </div>
+
+                    <div class="team-box">
+                        <h3>Our Team</h3>
+                        <p>Behind every scoop of Sweet Treats ice cream is a dedicated team of professionals who share a love for quality and a commitment to excellence. From our talented chefs who craft our unique flavors to our friendly staff who serve you with a smile, we are a family united by a passion for ice cream.</p>
+                    </div>
+
+                    <p>Visit us at scoopy doops or order online. Join us in celebrating life's sweetest moments!</p>
+                </div>
+            </section>
+        </div>
+
+        <!-- CONTACT PAGE -->
+        <div id="contact" class="page">
+            <section>
+                <h2>Contact Us</h2>
+                <div class="form-container">
+                    <form onsubmit="handleContact(event)">
+                        <div class="form-group">
+                            <label for="contact-name">Full Name:</label>
+                            <input type="text" id="contact-name" placeholder="samyuktha" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="contact-email">Email:</label>
+                            <input type="email" id="contact-email" placeholder="gmail.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="contact-message">Message:</label>
+                            <textarea id="contact-message" placeholder="Your message here..." required></textarea>
+                        </div>
+                        <button type="submit">Send Message</button>
+                    </form>
+                </div>
+            </section>
+        </div>
+
+        <!-- REGISTER PAGE -->
+        <div id="register" class="page">
+            <section>
+                <h2>Register</h2>
+                <div class="form-container">
+                    <form onsubmit="handleRegister(event)">
+                        <div class="form-group">
+                            <label for="reg-name">Full Name:</label>
+                            <input type="text" id="reg-name" placeholder="samyuktha" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="reg-email">Email:</label>
+                            <input type="email" id="reg-email" placeholder="gmail.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="reg-phone">Phone Number:</label>
+                            <input type="tel" id="reg-phone" placeholder="0010080090" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="reg-address">Address:</label>
+                            <input type="text" id="reg-address" placeholder="scoopy doops,perundurai,Erode" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="reg-flavor">Favorite Ice Cream Flavor:</label>
+                            <select id="reg-flavor" required>
+                                <option value="">Select a flavor</option>
+                                <option value="vanilla">Vanilla</option>
+                                <option value="chocolate">Chocolate</option>
+                                <option value="strawberry">Strawberry</option>
+                                <option value="mint">Mint Chocolate Chip</option>
+                                <option value="cookies">Cookies & Cream</option>
+                            </select>
+                        </div>
+                        <button type="submit">Register</button>
+                    </form>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer>
+        <p>© 2024-26.12 Scoopy doops. All rights reserved.</p>
+        <p>Thank you vist again !!!</p>
+    </footer>
+
+    <script>
+        function showPage(pageId) {
+            // Hide all pages
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(page => {
+                page.classList.remove('active');
+                page.style.display = 'none';
+            });
+            
+            // Show selected page
+            const selectedPage = document.getElementById(pageId);
+            if (selectedPage) {
+                selectedPage.classList.add('active');
+                selectedPage.style.display = 'block';
+            }
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+
+        function handleRegister(event) {
+            event.preventDefault();
+            alert('Thank you for registering! We will contact you soon.');
+            event.target.reset();
+        }
+
+        function handleContact(event) {
+            event.preventDefault();
+            alert('Thank you for your message! We will get back to you soon.');
+            event.target.reset();
+        }
+
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            showPage('home');
+        });
+    </script>
+</body>
+</html>
